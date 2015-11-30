@@ -191,10 +191,14 @@ You can get a full listing of all available lists within the connected SharePoin
 
     $sp->getLists();
 
-#### List metaData.
+#### List MetaData.
 You can access a lists meta data (Column configuration for example) by calling
 
     $sp->readListMeta('My List');
+
+If you are having trouble with the column name (for example, getting the error "One or more field types are not installed properly") then the metadata may help. Use the following line of code to get the metadata for your list, and use the column's "staticname"
+
+    print_r($sp->readListMeta('My List'));
 
 By default the method will attempt to strip out non-useful columns from the results, but keep "hidden". If you'd like the full results to be returned call:
 
@@ -259,7 +263,13 @@ If you are attempting to store a value in a "lookup" data type but for some reas
 
 If you are getting this error it normally means that php_openssl (needed to curl https urls) is not enabled on your webserver. With many local websevers (such as XAMPP) you can simply open your php.ini file and uncomment the php_openssl line (ie. remove the ; before it).
 
+* One or more field types are not installed properly
+
+This error can happen when you try to reference a column name that does not exist (for example, using the human-readable name rather than the internal name). Refer to the List MetaData section of this document for more help.
+
 * Looks like we got no XML document
+
+This error should be fixed in the latest version.
 
 If you are getting this error while trying to connect to SharePoint Online, it is due to a recent change in the way Microsoft handles authentication cookies.  Open the file SharePointOnlineAuth.php and either comment out or remove the following line:
 
