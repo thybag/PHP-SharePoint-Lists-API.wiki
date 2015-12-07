@@ -198,7 +198,12 @@ You can access a lists meta data (Column configuration for example) by calling
 
 If you are having trouble with the column name (for example, getting the error "One or more field types are not installed properly") then the metadata may help. Use the following line of code to get the metadata for your list, and use the column's "staticname"
 
-    print_r($sp->readListMeta('My List'));
+    print_r($sp->readListMeta('My List')); //Prints all metadata for 'My List'
+
+Alternatively, this line will show you just the column names for your list:
+
+    foreach($sp->readListMeta('My List') as $i){echo$i['staticname']."<br>";} //Prints just column names for 'My List'
+
 
 By default the method will attempt to strip out non-useful columns from the results, but keep "hidden". If you'd like the full results to be returned call:
 
