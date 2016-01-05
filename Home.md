@@ -272,6 +272,14 @@ If you are getting this error it normally means that php_openssl (needed to curl
 
 This error can happen when you try to reference a column name that does not exist (for example, using the human-readable name rather than the internal name). Refer to the List MetaData section of this document for more help.
 
+* Not all fields are returned by query
+
+By default, sharepoint only returns fields that are visible in the default view. To get around this, use:
+
+    $sp->query('some list')->all_fields()->get();
+
+You can look at [issue #59](https://github.com/thybag/PHP-SharePoint-Lists-API/issues/59) for more detail.
+
 * Looks like we got no XML document
 
 This error should be fixed in the latest version.
