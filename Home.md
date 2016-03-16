@@ -82,7 +82,20 @@ or
 
     $sp->query('<list_name>')->where('surname', '=', 'smith')->and_where('age', '=', '40')->limit(5)->get();
 
+###### To only execute code if the query successfully found results
 
+If you have a query like this
+    
+    $result = $sp->read('<list_name>', 5, array('surname'=>'smith','age'=>40)); 
+
+You can write code to only execute if the query executes without warnings (it will give a warning if the query gets 0 results)
+
+    if(isset($result['warning'])) {
+        //Code to execute on warnings
+    }
+    else {
+        //Code to execute on successful queries
+    }
 
 ###### To return the first 10 items where the surname is "smith" using a particular view, call: (It appears views can only be referenced by their GUID)
 
