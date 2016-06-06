@@ -236,12 +236,29 @@ Files can be attached to SharePoint list items using:
 
     $sp->addAttachment('<list>', '<id>', '<path_to_file>');
 
-#### Read a file attached to a SharePoint list item
+#### Get the URL of a file attached to a SharePoint list item
 To read an attachment, you need the list name and the item id.
 
     $sp->getAttachments('<list>', '<id>')
 
 This will return an array, with each item being a path to a file.
+
+### Download file attached to a SharePoint list 
+
+There is no built in way to download an attachment. If we can count on our user to be logged into a SharePoint account with access to the needed file, you can create a link to the attachment's URL using the above method. Otherwise, we can use CURL to download the attachment to our server.
+
+Before we can use CURL, we will need an authentication cookie. The easiest way to get this is with the cookies.txt extension for Chrome. Log in to SharePoint with the account you want to download the attachments with, and copy the cookie data from cookies.txt into a new file. **WARNING: This cookie will enable people to log into your SharePoint account, and should be kept secure.**
+
+Now that you have the cookie saved on your server, you can download attachments with the following code:
+
+    $ch = curl_init();
+    $url = "URL RETURNED BY getAttachments()";
+    curl_setopt($ch, CURLOPT_URL,$url);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);  
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt( $ch, CURLOPT_COOKIEFILE,"PATH TO YOUR COOKIE FILE");
+    $attachmentData = curl_exec($ch);
+    file_put_contents("PATH WHERE YOU WANT TO SAVE THE IMAGE", $attachmentData);
 
 ### Helper methods
 
